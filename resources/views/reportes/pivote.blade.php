@@ -500,6 +500,7 @@
 
             if (leafCabeceras.length === 0) {
                 return (table.filas || []).flatMap(fila => periodos.map(periodo => ({
+                    Codigo: fila.establecimiento.codigo_est || '',
                     Subvariable: fila.subvariable.descripcion,
                     Red: fila.establecimiento.red_nombre,
                     Municipio: fila.establecimiento.municipio_nombre,
@@ -511,6 +512,7 @@
 
             return (table.filas || []).flatMap(fila => periodos.flatMap(periodo => leafCabeceras.map(cabecera => {
                 const row = {
+                    Codigo: fila.establecimiento.codigo_est || '',
                     Subvariable: fila.subvariable.descripcion,
                     Red: fila.establecimiento.red_nombre,
                     Municipio: fila.establecimiento.municipio_nombre,
@@ -536,6 +538,7 @@
                 return sorters;
             }
 
+            sorters.Codigo = pivotUtilities.sortAs(uniqueValues((table.filas || []).map(fila => fila.establecimiento.codigo_est || '')));
             sorters.Subvariable = pivotUtilities.sortAs(uniqueValues((table.filas || []).map(fila => fila.subvariable.descripcion)));
             sorters.Red = pivotUtilities.sortAs(uniqueValues((table.filas || []).map(fila => fila.establecimiento.red_nombre)));
             sorters.Municipio = pivotUtilities.sortAs(uniqueValues((table.filas || []).map(fila => fila.establecimiento.municipio_nombre)));
@@ -592,7 +595,7 @@
             const pivotUtilities = $.pivotUtilities || {};
             const hasSpanishLocale = Boolean(pivotUtilities.locales?.es);
             const pivotOptions = {
-                rows: ['Red', 'Municipio', 'Establecimiento', 'Subvariable'],
+                rows: ['Red', 'Municipio', 'Codigo', 'Establecimiento', 'Subvariable'],
                 cols: cols,
                 vals: ['Valor'],
                 aggregatorName: hasSpanishLocale ? 'Suma de enteros' : 'Integer Sum',
@@ -629,15 +632,61 @@
             return `${base || 'reporte'}.${extension}`;
         }
 
-        function exportPivotExcel(pivotId, variableName) {
-            const tableHtml = $(`#${pivotId} table.pvtTable`).prop('outerHTML');
+        function normalizePivotCellValue(value) {
+            const text = String(value ?? '').trim();
 
-            if (!tableHtml) {
+            if (text === '') {
+                return '';
+            }
+
+            const cleaned = text
+                .replace(/\s+/g, '')
+                .replace(/\./g, '')
+                .replace(/,/g, '')
+                .replace(/[^\d.-]/g, '');
+
+            if (cleaned === '' || cleaned === '-' || cleaned === '.') {
+                return text;
+            }
+
+            const numericValue = Number(cleaned);
+
+            return Number.isFinite(numericValue) ? String(Math.trunc(numericValue)) : text;
+        }
+
+        function exportPivotExcel(pivotId, variableName) {
+            const $table = $(`#${pivotId} table.pvtTable`).first().clone();
+
+            if (!$table.length) {
                 showStatus('warning', 'No hay tabla para exportar.');
                 return;
             }
 
-            const html = `<!doctype html><html><head><meta charset="utf-8"></head><body>${tableHtml}</body></html>`;
+            $table.attr('border', '1');
+            $table.css({
+                'border-collapse': 'collapse',
+                'width': '100%',
+                'font-size': '11px'
+            });
+            $table.find('th, td').css({
+                'border': '1px solid #000',
+                'padding': '4px',
+                'text-align': 'center'
+            });
+
+            $table.find('th, td').each(function () {
+                const $cell = $(this);
+                const normalizedValue = normalizePivotCellValue($cell.text());
+
+                if (normalizedValue !== $cell.text()) {
+                    $cell.text(normalizedValue);
+                    $cell.attr('x:num', normalizedValue);
+                    $cell.attr('mso-number-format', '0');
+                }
+            });
+
+            const tableHtml = $('<div></div>').append($table).html();
+            const html = `<!doctype html><html><head><meta charset="utf-8"><style>table{border-collapse:collapse}th,td{border:1px solid #000;padding:4px;text-align:center}</style></head><body>${tableHtml}</body></html>`;
             const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);

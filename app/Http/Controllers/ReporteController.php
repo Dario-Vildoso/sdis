@@ -313,6 +313,7 @@ class ReporteController extends Controller
         $establecimientos = $establecimientosFormularios
             ->map(fn ($establecimiento) => [
                 'id' => (int) $establecimiento->id,
+                'codigo_est' => $establecimiento->codigo_est,
                 'nombre' => $establecimiento->descripcion,
                 'nivel' => (int) $establecimiento->nivel,
                 'municipio_id' => (int) $establecimiento->id_mun,
@@ -478,6 +479,7 @@ class ReporteController extends Controller
                         'subvariable' => $subvariable,
                         'establecimiento' => [
                             'id' => (int) $establecimiento->id,
+                            'codigo_est' => $establecimiento->codigo_est,
                             'descripcion' => $establecimiento->descripcion,
                             'municipio_nombre' => $establecimiento->municipio_nombre,
                             'red_nombre' => $establecimiento->red_nombre,
