@@ -5,9 +5,25 @@ SDIS es una aplicación web para administrar formularios de captura y consultar 
 ## Funcionamiento
 
 1. **Configuración:** los usuarios con permisos de administración mantienen los sistemas, gestiones, redes, municipios y establecimientos.
+
+![Inicio](./public/assets/img/readme/AdminSettings.png)
+
 2. **Preparación de formularios:** se crean formularios y periodos, y se les asignan variables, subvariables, cabeceras y los establecimientos que deben responder.
+
+![Forms](./public/assets/img/readme/VariableCreation.png)
+
 3. **Captura:** cada establecimiento accede a los formularios y periodos que tiene asignados, registra sus valores y los guarda. También puede indicar que no tuvo producción para el periodo.
+
+![Collect](./public/assets/img/readme/FillFormH.png)
+![Collect](./public/assets/img/readme/FillFormV.png)
+
 4. **Consulta y análisis:** los usuarios autorizados filtran reportes por formulario, variable, rango de periodos y ámbito geográfico. Los reportes consolidados muestran los datos capturados y pueden exportarse a Excel.
+
+![Reports](./public/assets/img/readme/ReportConfig.png)
+![Reports](./public/assets/img/readme/Report1.png)
+![Reports](./public/assets/img/readme/Report2.png)
+![Reports](./public/assets/img/readme/Report3.png)
+![Reports](./public/assets/img/readme/Report4.png)
 
 ## Funcionalidades principales
 
