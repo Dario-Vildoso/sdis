@@ -103,6 +103,7 @@ php artisan test
    - DB_CONNECTION=pgsql
    - DATABASE_URL: la URL interna de la base PostgreSQL de Render.
    - SESSION_DRIVER=database, CACHE_STORE=database y QUEUE_CONNECTION=database
+   - SESSION_SECURE_COOKIE=true; deja SESSION_DOMAIN sin configurar para el subdominio onrender.com.
    - SEED_DEMO_DATA=true para cargar los datos iniciales de ejemplo.
 
 4. Para crear las cuentas de demostracion, configura tambien estos pares de variables. Usa correos de prueba y contrasenas temporales distintas; guardalas como variables secretas en Render:
