@@ -44,180 +44,180 @@ class DatabaseSeeder extends Seeder
 
         Red::create([
             'nombre' => 'RED DE SALUD I SUCRE',
-            'CODIGO' => '1',
+            'codigo' => '1',
         ]);
         Red::create([
             'nombre' => 'RED DE SALUD II TARABUCO',
-            'CODIGO' => '2',
+            'codigo' => '2',
         ]);
         Red::create([
             'nombre' => 'RED DE SALUD III PADILLA',
-            'CODIGO' => '3',
+            'codigo' => '3',
         ]);
         Red::create([
             'nombre' => 'RED DE SALUD IV AZURDUY',
-            'CODIGO' => '4',
+            'codigo' => '4',
         ]);
         Red::create([
             'nombre' => 'RED DE SALUD V MONTEAGUDO',
-            'CODIGO' => '5',
+            'codigo' => '5',
         ]);
         Red::create([
             'nombre' => 'RED DE SALUD VI CAMARGO',
-            'CODIGO' => '6',
+            'codigo' => '6',
         ]);
         Red::create([
             'nombre' => 'RED DE SALUD VII RURAL',
-            'CODIGO' => '7',
+            'codigo' => '7',
         ]);
 //6 DISTRITOS DE SUCRE
         Municipio::create([
             'nombre' => 'SUCRE',
-            'CODIGO' => '10101',
+            'codigo' => '10101',
             'red_id' => '1',
         ]);
 
     //6MUNCIPIOS RED 2
         Municipio::create([
             'nombre' => 'ZUDANEZ',
-            'CODIGO' => '10301',
+            'codigo' => '10301',
             'red_id' => '2',
         ]);
         Municipio::create([
             'nombre' => 'PRESTO',
-            'CODIGO' => '10302',
+            'codigo' => '10302',
             'red_id' => '2',
         ]);
         Municipio::create([
             'nombre' => 'MOJOCOYA',
-            'CODIGO' => '10303',
+            'codigo' => '10303',
             'red_id' => '2',
         ]);
         Municipio::create([
             'nombre' => 'ICLA',
-            'CODIGO' => '10304',
+            'codigo' => '10304',
             'red_id' => '2',
         ]);
         Municipio::create([
             'nombre' => 'TARABUCO',
-            'CODIGO' => '10601',
+            'codigo' => '10601',
             'red_id' => '2',
         ]);
         Municipio::create([
             'nombre' => 'YAMPARAEZ',
-            'CODIGO' => '10602',
+            'codigo' => '10602',
             'red_id' => '2',
         ]);
 
     //5 MUNICIPIOS RED 3
         Municipio::create([
             'nombre' => 'PADILLA',
-            'CODIGO' => '10401',
+            'codigo' => '10401',
             'red_id' => '3',
         ]);
         Municipio::create([
             'nombre' => 'TOMINA',
-            'CODIGO' => '10402',
+            'codigo' => '10402',
             'red_id' => '3',
         ]);
         Municipio::create([
             'nombre' => 'ALCALA',
-            'CODIGO' => '10404',
+            'codigo' => '10404',
             'red_id' => '3',
         ]);
         Municipio::create([
             'nombre' => 'EL VILLAR',
-            'CODIGO' => '10405',
+            'codigo' => '10405',
             'red_id' => '3',
         ]);
         Municipio::create([
             'nombre' => 'VILLA SERRANO',
-            'CODIGO' => '10801',
+            'codigo' => '10801',
             'red_id' => '3',
         ]);
 
     //3 MUNICIPIOS RED 4
         Municipio::create([
             'nombre' => 'AZURDUY',
-            'CODIGO' => '10201',
+            'codigo' => '10201',
             'red_id' => '4',
         ]);
         Municipio::create([
             'nombre' => 'TARVITA',
-            'CODIGO' => '10202',
+            'codigo' => '10202',
             'red_id' => '4',
         ]);
         Municipio::create([
             'nombre' => 'SOPACHUY',
-            'CODIGO' => '10403',
+            'codigo' => '10403',
             'red_id' => '4',
         ]);
     //5 MUNICIPIOS RED 5
         Municipio::create([
             'nombre' => 'MONTEAGUDO',
-            'CODIGO' => '10501',
+            'codigo' => '10501',
             'red_id' => '5',
         ]);
         Municipio::create([
             'nombre' => 'HUACARETA',
-            'CODIGO' => '10502',
+            'codigo' => '10502',
             'red_id' => '5',
         ]);
         Municipio::create([
             'nombre' => 'MUYPAMPA',
-            'CODIGO' => '11001',
+            'codigo' => '11001',
             'red_id' => '5',
         ]);
         Municipio::create([
             'nombre' => 'HUACAYA',
-            'CODIGO' => '11002',
+            'codigo' => '11002',
             'red_id' => '5',
         ]);
         Municipio::create([
             'nombre' => 'MACHARETI',
-            'CODIGO' => '11003',
+            'codigo' => '11003',
             'red_id' => '5',
         ]);
     //7 MUNICIPIOS RED 6   role
         Municipio::create([
             'nombre' => 'CAMARGO',
-            'CODIGO' => '10701',
+            'codigo' => '10701',
             'red_id' => '6',
         ]);
         Municipio::create([
             'nombre' => 'SAN NLUCAS',
-            'CODIGO' => '10702',
+            'codigo' => '10702',
             'red_id' => '6',
         ]);
         Municipio::create([
             'nombre' => 'INCAHUASI',
-            'CODIGO' => '10703',
+            'codigo' => '10703',
             'red_id' => '6',
         ]);
         Municipio::create([
             'nombre' => 'VILLA CHARCAS',
-            'CODIGO' => '10704',
+            'codigo' => '10704',
             'red_id' => '6',
         ]);
         Municipio::create([
             'nombre' => 'VILLA ABECIA',
-            'CODIGO' => '10901',
+            'codigo' => '10901',
             'red_id' => '6',
         ]);
         Municipio::create([
             'nombre' => 'CULPINA',
-            'CODIGO' => '10903',
+            'codigo' => '10903',
             'red_id' => '6',
         ]);
     //HOSPITALES
         Municipio::create([
         'nombre' => 'HOSP 2DO NIVEL',
-        'CODIGO' => '101022',
+        'codigo' => '101022',
         'red_id' => '1',
         ]);
         Municipio::create([
         'nombre' => 'HOSP 3ER NIVEL',
-        'CODIGO' => '101033',
+        'codigo' => '101033',
         'red_id' => '1',
         ]);
 
