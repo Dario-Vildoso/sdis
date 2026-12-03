@@ -17,6 +17,8 @@ use App\Models\Gestion;
 use App\Models\Asignacion;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -474,47 +476,42 @@ class DatabaseSeeder extends Seeder
         $admin->permissions()->detach([3, 4, 7, 5, 10]);
 
         // Crear usuario super-admin
-        $superAdminUser = User::firstOrCreate(
-            ['name' => 'Super Admin'],
-            [
-                'password' => bcrypt('superadmin1234'),
-            ]
-        );
+        $superAdminUser = $this->demoUser('DEMO_SUPER_ADMIN_EMAIL', 'DEMO_SUPER_ADMIN_PASSWORD', 'Super Admin');
         $superAdminUser->assignRole('super-admin');
         $superAdminUser->sistemas()->sync([$SDIS->id, $Vigilancia->id, $Hospitales->id]);
 
         // Crear usuario administrador
-        $adminSDIS = User::firstOrCreate(
-            ['name' => 'Administrador SDIS'],
-            [
-                'password' => bcrypt('admin1234'),
-                'sistema_id' => $SDIS->id
-            ]
-        );
+        $adminSDIS = $this->demoUser('DEMO_ADMIN_SDIS_EMAIL', 'DEMO_ADMIN_SDIS_PASSWORD', 'Administrador SDIS', $SDIS->id);
         // Asignar rol
         $adminSDIS->assignRole('admin');
         $adminSDIS->sistemas()->sync([$SDIS->id]);
         
-        $adminHospitales = User::firstOrCreate(
-            ['name' => 'Administrador Hospitales'],
-            [
-                'password' => bcrypt('admin1234'),
-                'sistema_id' => $Hospitales->id
-            ]
-        );
+        $adminHospitales = $this->demoUser('DEMO_ADMIN_HOSPITALES_EMAIL', 'DEMO_ADMIN_HOSPITALES_PASSWORD', 'Administrador Hospitales', $Hospitales->id);
         // Asignar rol
         $adminHospitales->assignRole('admin');
         $adminHospitales->sistemas()->sync([$Hospitales->id]);
 
-        $adminVigilancia = User::firstOrCreate(
-            ['name' => 'Administrador Vigilancia'],
-            [
-                'password' => bcrypt('admin1234'),
-                'sistema_id' => $Vigilancia->id
-            ]
-        );
+        $adminVigilancia = $this->demoUser('DEMO_ADMIN_VIGILANCIA_EMAIL', 'DEMO_ADMIN_VIGILANCIA_PASSWORD', 'Administrador Vigilancia', $Vigilancia->id);
         // Asignar rol
         $adminVigilancia->assignRole('admin');
         $adminVigilancia->sistemas()->sync([$Vigilancia->id]);
+    }
+
+    private function demoUser(string $emailVariable, string $passwordVariable, string $name, ?int $systemId = null): User
+    {
+        $email = env($emailVariable);
+        $password = env($passwordVariable);
+        if (! $email || ! $password) {
+            throw new RuntimeException("Configura {$emailVariable} y {$passwordVariable} para crear las cuentas demo.");
+        }
+
+        return User::firstOrCreate(
+            ['email' => $email],
+            array_filter([
+                'name' => $name,
+                'password' => Hash::make($password),
+                'sistema_id' => $systemId,
+            ], static fn ($value) => $value !== null)
+        );
     }
 }

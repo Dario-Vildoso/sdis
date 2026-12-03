@@ -88,3 +88,30 @@ Ejecuta la suite de pruebas configurada en el proyecto con:
 ```bash
 php artisan test
 ```
+
+## Despliegue de demo en Render
+
+1. Sube el proyecto a un repositorio Git y crea en Render una base PostgreSQL y un Web Service conectado a ese repositorio.
+2. Elige Docker como entorno y usa el Dockerfile de la raiz. El contenedor compila los recursos, ejecuta las migraciones y escucha en el puerto 10000.
+3. Configura estas variables en el Web Service:
+
+   - APP_NAME=SDIS
+   - APP_ENV=production
+   - APP_DEBUG=false
+   - APP_KEY: genera una clave con php artisan key:generate --show y guardala en Render.
+   - APP_URL y ASSET_URL: la URL HTTPS que Render asigna al servicio.
+   - DB_CONNECTION=pgsql
+   - DATABASE_URL: la URL interna de la base PostgreSQL de Render.
+   - SESSION_DRIVER=database, CACHE_STORE=database y QUEUE_CONNECTION=database
+   - SEED_DEMO_DATA=true para cargar los datos iniciales de ejemplo.
+
+4. Para crear las cuentas de demostracion, configura tambien estos pares de variables. Usa correos de prueba y contrasenas temporales distintas; guardalas como variables secretas en Render:
+
+   - DEMO_SUPER_ADMIN_EMAIL y DEMO_SUPER_ADMIN_PASSWORD
+   - DEMO_ADMIN_SDIS_EMAIL y DEMO_ADMIN_SDIS_PASSWORD
+   - DEMO_ADMIN_HOSPITALES_EMAIL y DEMO_ADMIN_HOSPITALES_PASSWORD
+   - DEMO_ADMIN_VIGILANCIA_EMAIL y DEMO_ADMIN_VIGILANCIA_PASSWORD
+
+El seeder de demo se ejecuta en una transaccion y registra que termino, para no duplicar datos al reiniciar el servicio. Los archivos guardados en el disco local del servicio pueden perderse al reiniciarlo; esta configuracion esta pensada para demostraciones.
+
+No subas .env al repositorio. Para una demo temporal, revisa los limites del plan gratuito de Render, incluyendo la expiracion de la base de datos gratuita.
