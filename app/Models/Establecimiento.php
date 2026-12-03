@@ -12,7 +12,6 @@ class Establecimiento extends Model
         'descripcion',
         'id_mun',
         'codigo_est',
-        'gestion',
         'nivel',
         'estado',
     ];
