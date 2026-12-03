@@ -42,214 +42,198 @@ class DatabaseSeeder extends Seeder
             ['nombre' => 'Hospitales'],
         );
 
-        Red::create([
-            'nombre' => 'RED DE SALUD I SUCRE',
-            'codigo' => '1',
-        ]);
-        Red::create([
-            'nombre' => 'RED DE SALUD II TARABUCO',
-            'codigo' => '2',
-        ]);
-        Red::create([
-            'nombre' => 'RED DE SALUD III PADILLA',
-            'codigo' => '3',
-        ]);
-        Red::create([
-            'nombre' => 'RED DE SALUD IV AZURDUY',
-            'codigo' => '4',
-        ]);
-        Red::create([
-            'nombre' => 'RED DE SALUD V MONTEAGUDO',
-            'codigo' => '5',
-        ]);
-        Red::create([
-            'nombre' => 'RED DE SALUD VI CAMARGO',
-            'codigo' => '6',
-        ]);
-        Red::create([
-            'nombre' => 'RED DE SALUD VII RURAL',
-            'codigo' => '7',
-        ]);
+        $redIds = [];
+        $redIds['1'] = Red::firstOrCreate(['codigo' => '1'], ['nombre' => 'RED DE SALUD I SUCRE'])->id;
+        $redIds['2'] = Red::firstOrCreate(['codigo' => '2'], ['nombre' => 'RED DE SALUD II TARABUCO'])->id;
+        $redIds['3'] = Red::firstOrCreate(['codigo' => '3'], ['nombre' => 'RED DE SALUD III PADILLA'])->id;
+        $redIds['4'] = Red::firstOrCreate(['codigo' => '4'], ['nombre' => 'RED DE SALUD IV AZURDUY'])->id;
+        $redIds['5'] = Red::firstOrCreate(['codigo' => '5'], ['nombre' => 'RED DE SALUD V MONTEAGUDO'])->id;
+        $redIds['6'] = Red::firstOrCreate(['codigo' => '6'], ['nombre' => 'RED DE SALUD VI CAMARGO'])->id;
+        $redIds['7'] = Red::firstOrCreate(['codigo' => '7'], ['nombre' => 'RED DE SALUD VII RURAL'])->id;
 //6 DISTRITOS DE SUCRE
         Municipio::create([
             'nombre' => 'SUCRE',
             'codigo' => '10101',
-            'red_id' => '1',
+            'red_id' => $redIds['1'],
         ]);
 
     //6MUNCIPIOS RED 2
         Municipio::create([
             'nombre' => 'ZUDANEZ',
             'codigo' => '10301',
-            'red_id' => '2',
+            'red_id' => $redIds['2'],
         ]);
         Municipio::create([
             'nombre' => 'PRESTO',
             'codigo' => '10302',
-            'red_id' => '2',
+            'red_id' => $redIds['2'],
         ]);
         Municipio::create([
             'nombre' => 'MOJOCOYA',
             'codigo' => '10303',
-            'red_id' => '2',
+            'red_id' => $redIds['2'],
         ]);
         Municipio::create([
             'nombre' => 'ICLA',
             'codigo' => '10304',
-            'red_id' => '2',
+            'red_id' => $redIds['2'],
         ]);
         Municipio::create([
             'nombre' => 'TARABUCO',
             'codigo' => '10601',
-            'red_id' => '2',
+            'red_id' => $redIds['2'],
         ]);
         Municipio::create([
             'nombre' => 'YAMPARAEZ',
             'codigo' => '10602',
-            'red_id' => '2',
+            'red_id' => $redIds['2'],
         ]);
 
     //5 MUNICIPIOS RED 3
         Municipio::create([
             'nombre' => 'PADILLA',
             'codigo' => '10401',
-            'red_id' => '3',
+            'red_id' => $redIds['3'],
         ]);
         Municipio::create([
             'nombre' => 'TOMINA',
             'codigo' => '10402',
-            'red_id' => '3',
+            'red_id' => $redIds['3'],
         ]);
         Municipio::create([
             'nombre' => 'ALCALA',
             'codigo' => '10404',
-            'red_id' => '3',
+            'red_id' => $redIds['3'],
         ]);
         Municipio::create([
             'nombre' => 'EL VILLAR',
             'codigo' => '10405',
-            'red_id' => '3',
+            'red_id' => $redIds['3'],
         ]);
         Municipio::create([
             'nombre' => 'VILLA SERRANO',
             'codigo' => '10801',
-            'red_id' => '3',
+            'red_id' => $redIds['3'],
         ]);
 
     //3 MUNICIPIOS RED 4
         Municipio::create([
             'nombre' => 'AZURDUY',
             'codigo' => '10201',
-            'red_id' => '4',
+            'red_id' => $redIds['4'],
         ]);
         Municipio::create([
             'nombre' => 'TARVITA',
             'codigo' => '10202',
-            'red_id' => '4',
+            'red_id' => $redIds['4'],
         ]);
         Municipio::create([
             'nombre' => 'SOPACHUY',
             'codigo' => '10403',
-            'red_id' => '4',
+            'red_id' => $redIds['4'],
         ]);
     //5 MUNICIPIOS RED 5
         Municipio::create([
             'nombre' => 'MONTEAGUDO',
             'codigo' => '10501',
-            'red_id' => '5',
+            'red_id' => $redIds['5'],
         ]);
         Municipio::create([
             'nombre' => 'HUACARETA',
             'codigo' => '10502',
-            'red_id' => '5',
+            'red_id' => $redIds['5'],
         ]);
         Municipio::create([
             'nombre' => 'MUYPAMPA',
             'codigo' => '11001',
-            'red_id' => '5',
+            'red_id' => $redIds['5'],
         ]);
         Municipio::create([
             'nombre' => 'HUACAYA',
             'codigo' => '11002',
-            'red_id' => '5',
+            'red_id' => $redIds['5'],
         ]);
         Municipio::create([
             'nombre' => 'MACHARETI',
             'codigo' => '11003',
-            'red_id' => '5',
+            'red_id' => $redIds['5'],
         ]);
     //7 MUNICIPIOS RED 6   role
         Municipio::create([
             'nombre' => 'CAMARGO',
             'codigo' => '10701',
-            'red_id' => '6',
+            'red_id' => $redIds['6'],
         ]);
         Municipio::create([
             'nombre' => 'SAN NLUCAS',
             'codigo' => '10702',
-            'red_id' => '6',
+            'red_id' => $redIds['6'],
         ]);
         Municipio::create([
             'nombre' => 'INCAHUASI',
             'codigo' => '10703',
-            'red_id' => '6',
+            'red_id' => $redIds['6'],
         ]);
         Municipio::create([
             'nombre' => 'VILLA CHARCAS',
             'codigo' => '10704',
-            'red_id' => '6',
+            'red_id' => $redIds['6'],
         ]);
         Municipio::create([
             'nombre' => 'VILLA ABECIA',
             'codigo' => '10901',
-            'red_id' => '6',
+            'red_id' => $redIds['6'],
         ]);
         Municipio::create([
             'nombre' => 'CULPINA',
             'codigo' => '10903',
-            'red_id' => '6',
+            'red_id' => $redIds['6'],
         ]);
     //HOSPITALES
         Municipio::create([
         'nombre' => 'HOSP 2DO NIVEL',
         'codigo' => '101022',
-        'red_id' => '1',
+        'red_id' => $redIds['1'],
         ]);
         Municipio::create([
         'nombre' => 'HOSP 3ER NIVEL',
         'codigo' => '101033',
-        'red_id' => '1',
+        'red_id' => $redIds['1'],
         ]);
 
         // ESTABLECIMIENTOS
         Establecimiento::create([
             'descripcion' => 'Centro de Salud Sucre Central',
-            'id_mun' => 1,
+            'id_mun' => Municipio::where('codigo', '10101')->value('id'),
+            'gestion' => 2026,
             'estado' => true,
             'codigo_est' => 'CSC001',
         ]);
         Establecimiento::create([
             'descripcion' => 'Puesto de Salud Tablas',
-            'id_mun' => 2,
+            'id_mun' => Municipio::where('codigo', '10301')->value('id'),
+            'gestion' => 2026,
             'estado' => true,
             'codigo_est' => 'PST001',
         ]);
         Establecimiento::create([
             'descripcion' => 'Centro de Salud San Lucas',
-            'id_mun' => 28,
+            'id_mun' => Municipio::where('codigo', '10702')->value('id'),
+            'gestion' => 2026,
             'estado' => true,
             'codigo_est' => 'CSL001',
         ]);
         Establecimiento::create([
             'descripcion' => 'Centro de Salud Padilla',
-            'id_mun' => 8,
+            'id_mun' => Municipio::where('codigo', '10401')->value('id'),
+            'gestion' => 2026,
             'estado' => true,
             'codigo_est' => 'CSP001',
         ]);
 
         // GESTIONES (2020-2027)
         for ($year = 2020; $year <= 2027; $year++) {
-            Gestion::create(['nombre' => (string)$year]);
+            Gestion::firstOrCreate(['nombre' => (string) $year]);
         }
 
         // VARIABLES
@@ -347,17 +331,17 @@ class DatabaseSeeder extends Seeder
         foreach ([$SDIS, $Vigilancia, $Hospitales] as $sistema) {
             $form2026 = Formulario::create([
                 'descripcion' => 'Reporte Mensual 2026',
-                'gestion_id' => 7, // 2026
+                'gestion_id' => Gestion::where('nombre', '2026')->value('id'), // 2026
                 'sistema_id' => $sistema->id,
             ]);
             $form2025 = Formulario::create([
                 'descripcion' => 'Reporte Anual 2025',
-                'gestion_id' => 6, // 2025
+                'gestion_id' => Gestion::where('nombre', '2025')->value('id'), // 2025
                 'sistema_id' => $sistema->id,
             ]);
             $form2024 = Formulario::create([
                 'descripcion' => 'Reporte Semestral 2024',
-                'gestion_id' => 5, // 2024
+                'gestion_id' => Gestion::where('nombre', '2024')->value('id'), // 2024
                 'sistema_id' => $sistema->id,
             ]);
     
@@ -471,9 +455,9 @@ class DatabaseSeeder extends Seeder
         // Asignar permisos a roles
         $allPermissions = Permission::all()->pluck('id')->toArray();
         $superAdmin->permissions()->sync($allPermissions);
-        $superAdmin->permissions()->detach([5, 10]);
+        $superAdmin->permissions()->detach(Permission::whereIn('slug', ['users.operators', 'formularios.submit'])->pluck('id'));
         $admin->permissions()->sync($allPermissions);
-        $admin->permissions()->detach([3, 4, 7, 5, 10]);
+        $admin->permissions()->detach(Permission::whereIn('slug', ['users.sistemas', 'users.admins', 'roles.management', 'users.operators', 'formularios.submit'])->pluck('id'));
 
         // Crear usuario super-admin
         $superAdminUser = $this->demoUser('DEMO_SUPER_ADMIN_EMAIL', 'DEMO_SUPER_ADMIN_PASSWORD', 'Super Admin');
