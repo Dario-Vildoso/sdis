@@ -8,11 +8,17 @@ test('login screen can be rendered', function () {
     $response->assertStatus(200);
 });
 
+test('guests visiting the home page are redirected to the login screen', function () {
+    $response = $this->get('/');
+
+    $response->assertRedirect('/login');
+});
+
 test('users can authenticate using the login screen', function () {
     $user = User::factory()->create();
 
     $response = $this->post('/login', [
-        'email' => $user->email,
+        'name' => $user->name,
         'password' => 'password',
     ]);
 
@@ -24,7 +30,7 @@ test('users can not authenticate with invalid password', function () {
     $user = User::factory()->create();
 
     $this->post('/login', [
-        'email' => $user->email,
+        'name' => $user->name,
         'password' => 'wrong-password',
     ]);
 

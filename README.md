@@ -99,12 +99,14 @@ php artisan test
    - APP_ENV=production
    - APP_DEBUG=false
    - APP_KEY: genera una clave con php artisan key:generate --show y guardala en Render.
-   - APP_URL y ASSET_URL: la URL HTTPS que Render asigna al servicio.
+   - APP_URL y ASSET_URL: el origen HTTPS asignado por Render, por ejemplo `https://sdis-q1x8.onrender.com`; no agregues `/login` ni otra ruta.
    - DB_CONNECTION=pgsql
    - DATABASE_URL: la URL interna de la base PostgreSQL de Render.
    - SESSION_DRIVER=database, CACHE_STORE=database y QUEUE_CONNECTION=database
    - SESSION_SECURE_COOKIE=true; deja SESSION_DOMAIN sin configurar para el subdominio onrender.com.
    - SEED_DEMO_DATA=true para cargar los datos iniciales de ejemplo.
+
+   Conserva el mismo `APP_KEY` entre despliegues. Laravel lo usa para proteger la cookie de sesión; cambiarlo invalida las sesiones existentes. Si el login devuelve `419 Page Expired`, confirma también que `DATABASE_URL` apunta a la base activa, que las migraciones terminaron y que `SESSION_DOMAIN` está vacío (no pongas el esquema `https://` ni una ruta ahí). Después de corregir las variables, elimina las cookies del sitio y vuelve a iniciar sesión.
 
 4. Para crear las cuentas de demostracion, configura tambien estos pares de variables. Usa correos de prueba y contrasenas temporales distintas; guardalas como variables secretas en Render:
 

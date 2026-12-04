@@ -15,6 +15,7 @@ return new class extends Migration
               ->nullOnDelete();
     });
     Schema::table('users', function (Blueprint $table) {
+        $table->dropUnique(['email']);
         $table->dropColumn('email');
     });
 }
