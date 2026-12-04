@@ -13,7 +13,7 @@
         </div>
     </div>
 
-    <form method="POST" action="{{ route('login') }}" class="form-login">
+    <form method="POST" action="{{ route('login', absolute: false) }}" class="form-login">
         @csrf
     <div class="{{ session('login_systems') ? 'd-none' : '' }}">
 
